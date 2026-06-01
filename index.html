@@ -510,16 +510,20 @@
         author: "比尔·盖茨"
       },
       {
+        text: "成功是一个糟糕的老师，它会让聪明人误以为自己不会失败。",
+        author: "比尔·盖茨"
+      },
+      {
+        text: "耐心是所有聪明才智的基础。把时间用在能复利的地方，结果会在未来替你说话。",
+        author: "李笑来"
+      },
+      {
         text: "成长不是知道更多道理，而是能把更好的判断落实成稳定行动。认知升级，最终要体现在选择质量上。",
         author: "李笑来"
       },
       {
-        text: "你的时间有限，不要活在别人的剧本里。保持好奇，保持判断，才能持续靠近真正重要的事。",
-        author: "史蒂夫·乔布斯"
-      },
-      {
-        text: "复杂世界里，最贵的能力不是忙碌，而是看清少数关键变量，并且愿意长期投入。",
-        author: "认知成长提醒"
+        text: "最稀缺的不是机会，而是持续做正确事情的能力。先把自己变成长期主义者。",
+        author: "李笑来"
       }
     ];
 
@@ -533,9 +537,7 @@
     ];
 
     const defaultTodos = [
-      { text: "确定今天最重要的一件事", done: false },
-      { text: "推进一个可交付成果", done: false },
-      { text: "复盘一个认知盲点", done: false }
+      { text: "确定今天最重要的一件事", done: false }
     ];
 
     const quoteBox = document.querySelector("#quoteBox");
@@ -570,15 +572,12 @@
       const offWork = new Date(now);
       offWork.setHours(18, 0, 0, 0);
 
-      const diff = offWork - now;
-      if (diff <= 0) {
-        hoursEl.textContent = "00";
-        minutesEl.textContent = "00";
-        secondsEl.textContent = "00";
-        countdownNote.textContent = "今天已经到点，允许自己体面收工。";
-        return;
+      if (now >= offWork) {
+        offWork.setDate(offWork.getDate() + 1);
       }
 
+      const diff = offWork - now;
+      const isTomorrow = offWork.getDate() !== now.getDate();
       const totalSeconds = Math.floor(diff / 1000);
       const hours = Math.floor(totalSeconds / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -587,7 +586,9 @@
       hoursEl.textContent = pad(hours);
       minutesEl.textContent = pad(minutes);
       secondsEl.textContent = pad(seconds);
-      countdownNote.textContent = "距离 18:00 下班还有这些高质量冲刺时间。";
+      countdownNote.textContent = isTomorrow
+        ? "今天已经到点，正在倒计时明天 18:00 的体面收工时刻。"
+        : "距离 18:00 下班还有这些高质量冲刺时间。";
     }
 
     function renderTodos() {
